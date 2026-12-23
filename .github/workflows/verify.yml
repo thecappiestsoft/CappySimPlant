@@ -1,0 +1,38 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Część repozytoriów CappySoft używa skrótów SHA-256, których actions/checkout nie obsługuje, więc format sprawdzamy sami.
+      - name: Checkout (SHA-1 albo SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if [ ${#GITHUB_SHA} -eq 64 ]; then FMT=sha256; else FMT=sha1; fi
+          git init -q --object-format=$FMT .
+          git remote add origin "$URL"
+          git fetch -q --depth=1 origin "${GITHUB_REF}" || {
+            # refs/pull/N/merge znika po scaleniu PR (albo GitHub jeszcze go nie wyliczył) – wtedy testujemy commit z gałęzi PR
+            [ -n "$PR_NUMBER" ] && git fetch -q --depth=1 origin "refs/pull/${PR_NUMBER}/head"
+          }
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Składnia JS
+        run: for f in js/*.js js/core/*.js tools/*.js; do node --check "$f" || exit 1; done
+      - name: Testy silnika i przejście zadań
+        run: node tools/test.js
+      - name: Wersja w jednym pliku
+        run: node tools/bundle.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KapiSimPlant
+          path: dist/
