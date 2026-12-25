@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>KapiSimPlant – roślina w doniczce jako układ reguł</title>
-  <meta name="description" content="KapiSimPlant – symulator rośliny w przeglądarce: dwie doniczki, 23 doświadczenia, zadania, hormony roślinne i szukanie zepsutej reguły. Za darmo, bez konta. © 2026 CappySoft.pl">
+  <title>CappySimPlant – roślina w doniczce jako układ reguł</title>
+  <meta name="description" content="CappySimPlant – symulator rośliny w przeglądarce: dwie doniczki, 23 doświadczenia, zadania, hormony roślinne i szukanie zepsutej reguły. Za darmo, bez konta. © 2026 CappySoft.pl">
   <meta name="theme-color" content="#16351f">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNjM1MWYiLz48cGF0aCBkPSJNMzIgNDJDMzIgMzAgMzQgMjIgNDAgMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1ZDE4NiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzYgMjZDMzggMTQgNTAgMTIgNTYgMTQgNTQgMjQgNDYgMzAgMzYgMjZaTTMyIDM0QzI4IDIyIDE2IDIwIDkgMjMgMTIgMzMgMjIgMzkgMzIgMzRaIiBmaWxsPSIjN2NjMzVhIi8+PHBhdGggZD0iTTE4IDQwSDQ2TDQzIDU2SDIxWiIgZmlsbD0iI2ZmY2YzMyIvPjxwYXRoIGQ9Ik0xNiAzN0g0OFY0M0gxNloiIGZpbGw9IiNmZmUyN2EiLz48L3N2Zz4K" type="image/svg+xml">
   <style>
-/* KapiSimPlant – parapet i etykiety na torebkach z nasionami. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – parapet i etykiety na torebkach z nasionami. © 2026 CappySoft.pl, licencja MIT */
 :root{--ink:#16351f;--dim:#4c6353;--line:#c3d3b8;--bg:#e8f1df;--card:#fff;--sun:#ffcf33;--berry:#b01d55;--a:#c2410c;--b:#1d4ed8;--band:#dcefc9;--font:"Trebuchet MS","Segoe UI",system-ui,sans-serif;--slab:Rockwell,"Roboto Slab","Rockwell Nova","Bookman Old Style",Georgia,serif}
 *{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);min-height:100vh;display:flex;flex-direction:column}body.big{font-size:20px}
 h1,h2,h3{font-family:var(--slab);line-height:1.2;margin:0}h2{font-size:1.4em}h3{font-size:1.06em}p{margin:0}ul,ol{margin:0;padding-left:1.3em}a{color:var(--b)}
@@ -42,14 +42,14 @@ footer{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;pa
 </style>
 </head>
 <body>
-  <header class="top"><h1>Kapi<b>SimPlant</b></h1><nav id="nav" aria-label="Menu"></nav><div id="tools"></div></header>
+  <header class="top"><h1>Cappy<b>SimPlant</b></h1><nav id="nav" aria-label="Menu"></nav><div id="tools"></div></header>
   <main id="lab" class="lab" hidden></main>
   <main id="page" class="page" hidden></main>
   <footer><span id="note"></span><span>© 2026 <a href="https://cappysoft.pl" target="_blank" rel="noopener">CappySoft.pl</a></span></footer>
   <button type="button" id="fab" class="go" hidden></button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
-/* KapiSimCore – silnik reguł dla KapiSimBody i KapiSimPlant. © 2026 CappySoft.pl, licencja MIT
+/* CappySimCore – silnik reguł dla CappySimBody i CappySimPlant. © 2026 CappySoft.pl, licencja MIT
    Model to zwykłe dane: wielkości, sygnały, części z regułami i zdarzenia. Silnik nie zna biologii i nie używa DOM, więc działa też w Node.
 
    model = {
@@ -65,7 +65,7 @@ footer{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;pa
    by: ['x','!y'] mnoży tempo przez x i przez (1 – y); lim: ['a','b'] mnoży przez najmniejszy z czynników (prawo minimum). */
 (function (root) {
 'use strict';
-const KS = root.KapiCore = root.KapiCore || {};
+const KS = root.CappyCore = root.CappyCore || {};
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
 const LN2 = Math.log(2);
 
@@ -185,10 +185,10 @@ if (typeof module !== 'undefined') module.exports = KS;
 
 </script>
   <script>
-/* KapiSimCore – wspólne drobiazgi interfejsu: elementy, dwa języki, zapis, linki, CSV i wykres. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimCore – wspólne drobiazgi interfejsu: elementy, dwa języki, zapis, linki, CSV i wykres. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
-const KS = root.KapiCore, K = KS.kit = {};
+const KS = root.CappyCore, K = KS.kit = {};
 K.lang = 'pl';
 /* „po polsku|in English” */
 K.L = s => { if (s == null) return ''; s = String(s); const i = s.indexOf('|'); return i < 0 ? s : K.lang === 'en' ? s.slice(i + 1) : s.slice(0, i); };
@@ -237,10 +237,10 @@ if (typeof module !== 'undefined') module.exports = K;
 
 </script>
   <script>
-/* KapiSimPlant – model rośliny w doniczce. Skala 0–100 jest umowna, czas w godzinach od północy pierwszego dnia. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – model rośliny w doniczce. Skala 0–100 jest umowna, czas w godzinach od północy pierwszego dnia. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
-const KP = root.KapiPlant = root.KapiPlant || {}, KS = root.KapiCore, clamp = KS.clamp, R = [];
+const KP = root.KapiPlant = root.KapiPlant || {}, KS = root.CappyCore, clamp = KS.clamp, R = [];
 
 const q = {
   soil: { v: 60, norm: [22, 85], name: 'Woda w glebie|Water in the soil', color: '#8a5a3c', lv: 1 },
@@ -385,10 +385,10 @@ if (typeof module !== 'undefined') module.exports = KP;
 
 </script>
   <script>
-/* KapiSimPlant – warunki, sprawdzanie celów i doświadczenia. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – warunki, sprawdzanie celów i doświadczenia. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
-const KP = root.KapiPlant, KS = root.KapiCore, w = (x, a) => a.find(y => x <= y[0])[1];
+const KP = root.KapiPlant, KS = root.CappyCore, w = (x, a) => a.find(y => x <= y[0])[1];
 /* suwaki: lv – od którego poziomu, t – słowny opis wartości */
 KP.FACTORS = {
   light: { lv: 1, min: 0, max: 1, step: 0.05, icon: 'sun', name: 'Światło|Light', t: x => w(x, [[0.01, 'ciemno|dark'], [0.2, 'bardzo słabe|very weak'], [0.45, 'słabe|weak'], [0.7, 'średnie|medium'], [1, 'mocne|strong']]) },
@@ -444,7 +444,7 @@ KP.rule = (id, sp) => (KP.SPECIES[sp || 'tomato'].extra || []).find(r => r.id ==
 
 </script>
   <script>
-/* KapiSimPlant – zadania, zepsute reguły, ogród, scenariusze i źródła. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – zadania, zepsute reguły, ogród, scenariusze i źródła. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
 const KP = root.KapiPlant, P = KP.P, ev = KP.ev, GREEN = KP.GREENFRUIT;
@@ -563,10 +563,10 @@ KP.SOURCES = [
 
 </script>
   <script>
-/* KapiSimPlant – rysunki: ikony, parapet, roślina, kapibara i zbliżenia. Wszystko powstaje z liczb modelu. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – rysunki: ikony, parapet, roślina, kapibara i zbliżenia. Wszystko powstaje z liczb modelu. © 2026 CappySoft.pl, licencja MIT */
 (function () {
 'use strict';
-const K = window.KapiCore.kit, KP = window.KapiPlant, clamp = window.KapiCore.clamp, L = K.L, D = KP.draw = {};
+const K = window.CappyCore.kit, KP = window.KapiPlant, clamp = window.CappyCore.clamp, L = K.L, D = KP.draw = {};
 const IC = {
   sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', can: '<path d="M4 10h10v9H4zM14 13l6-5M19 6l3 3M6 10V7h6v3"/>', heat: '<path d="M10 14V5a2 2 0 0 1 4 0v9a4.5 4.5 0 1 1-4 0zM12 9v8"/>', lamp: '<path d="M8 3h8l3 8H5zM12 11v9M8 21h8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>', wind: '<path d="M2 9h12a3 3 0 1 0-3-3M2 14h16a3 3 0 1 1-3 3M2 19h7"/>', drop: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>', co2: '<circle cx="12" cy="12" r="4"/><circle cx="4.500" cy="12" r="2.500"/><circle cx="19.500" cy="12" r="2.500"/>', turn: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>', jar: '<path d="M7 3h10v4H7zM6 7h12v14H6zM6 12h12"/>', bulb: '<path d="M8 15a6 6 0 1 1 8 0v3H8zM9 21h6"/>', flash: '<path d="M13 2 5 14h6l-1 8 9-13h-6z"/>',
   cut: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.500 8 21 18M8.500 16 21 6"/>', bee: '<ellipse cx="13" cy="14" rx="7" ry="5"/><path d="M11 9.500v9M15 9.500v9M11 9c-4-6-8-2-3 1M14 9c0-6 6-5 2 0"/>', tilt: '<path d="M4 20h16M7 17l3-10 9 3-4 9z"/>', apple: '<path d="M12 8c-3-3-8-1-8 4 0 4 3 9 6 9 1 0 1-.500 2-.500s1 .500 2 .500c3 0 6-5 6-9 0-5-5-7-8-4zM12 8c0-3 1-5 3-6"/>', box: '<path d="M4 3h16v18H4zM12 3v18M9 12h1M14 12h1"/>', frost: '<path d="M12 2v20M3.500 7l17 10M20.500 7l-17 10M9 3l3 3 3-3M9 21l3-3 3 3"/>', rain: '<path d="M6 13a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.500 3.500 0 0 1 1 7zM8 17l-1 3M13 17l-1 3M18 17l-1 3"/>', cloud: '<path d="M6 18a4.500 4.500 0 0 1 0-9 6.500 6.500 0 0 1 12 1 4 4 0 0 1 0 8z"/>', fern: '<path d="M12 22C12 14 13 8 18 3M12 17l-6-2M13 12 7 9M14.500 8 10 5M12.500 15l6 0M14 11l6-1"/>', moon: '<path d="M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z"/>',
@@ -664,10 +664,10 @@ D.zoom = {
 
 </script>
   <script>
-/* KapiSimPlant – stan, przebieg i ekran parapetu. Przebieg liczymy od razu w całości, a suwak czasu tylko go odtwarza. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – stan, przebieg i ekran parapetu. Przebieg liczymy od razu w całości, a suwak czasu tylko go odtwarza. © 2026 CappySoft.pl, licencja MIT */
 (function () {
 'use strict';
-const KS = window.KapiCore, K = KS.kit, KP = window.KapiPlant, M = KP.model, D = KP.draw, { h, s, btn, L, $, num, toast } = K, ic = KP.icon, clamp = KS.clamp;
+const KS = window.CappyCore, K = KS.kit, KP = window.KapiPlant, M = KP.model, D = KP.draw, { h, s, btn, L, $, num, toast } = K, ic = KP.icon, clamp = KS.clamp;
 const COL = ['#c2410c', '#1d4ed8'], own = (o, k) => Object.prototype.hasOwnProperty.call(o, k), clone = o => JSON.parse(JSON.stringify(o));
 /* doniczka z linku albo zapisu: bierzemy tylko to, co rozumiemy */
 const cleanPot = KP.cleanPot = p => { p = p && typeof p === 'object' ? p : {}; const o = { sp: own(KP.SPECIES, p.sp) ? p.sp : 'bean', env: {}, events: [] }; for (const k in KP.FACTORS) if (p.env && Number.isFinite(p.env[k])) o.env[k] = clamp(p.env[k], KP.FACTORS[k].min, KP.FACTORS[k].max); (Array.isArray(p.events) ? p.events : []).slice(0, 40).forEach(e => { if (e && own(M.events, e.id) && e.id !== 'dose' && Number.isFinite(e.t)) o.events.push({ t: clamp(e.t, 0, 24 * 60), id: e.id }); }); if (p.start && typeof p.start === 'object') { o.start = {}; for (const k in M.q) if (!M.q[k].hidden && Number.isFinite(p.start[k])) o.start[k] = clamp(p.start[k], M.q[k].min || 0, 100); } return o; };
@@ -765,7 +765,7 @@ const layout = KP.layout = () => {
   buildCond(); tabs(); transport(); if (S.brief) S.brief($('brief')); S.dirty = true;
 };
 KP.csv = () => { const ks = allowed().filter(k => S.mode !== 'case' || S.solved || !isSig(k) || S.tested[k]), n = S.trs.map((t, i) => t ? i : -1).filter(i => i >= 0), rows = [[L('godzina|hour')].concat(n.flatMap(i => ks.map(k => 'AB'[i] + ': ' + L(KP.name(k)))))]; for (let j = 0; j < S.trs[0].t.length; j += 2) rows.push([S.trs[0].t[j]].concat(n.flatMap(i => ks.map(k => Math.round(S.trs[i][k][j] * (isSig(k) ? 1000 : 10)) / 10)))); K.download('kapisimplant.csv', K.csv(rows)); };
-KP.link = o => ((location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://app.cappysoft.pl/KapiSimPlant/') + '#k=' + K.pack(Object.assign({ v: 1 }, o)));
+KP.link = o => ((location.protocol.startsWith('http') ? location.origin + location.pathname : 'https://app.cappysoft.pl/CappySimPlant/') + '#k=' + K.pack(Object.assign({ v: 1 }, o)));
 
 /* mode: free | exp | set | case; o = { pots, days, cfg, brief, keys, ext } */
 KP.lab = (mode, o) => { o = o || {}; KP.redraw = null; Object.assign(S, { mode, pots: o.pots || store.pots, days: o.days || store.days, t: 9, playing: false, tested: {}, cost: 0, solved: false, target: mode === 'free' ? 1 : 0, cfg: o.cfg || {}, brief: o.brief || null, keys: o.keys ? o.keys.filter(k => meta(k)) : null, ext: o.ext || null, spin: [0, 0], cross: null }); KP.onEnd = o.onEnd || null; KP.onTest = o.onTest || null; KP.onCompute = null; if (o.tab) store.tab = o.tab; show('lab'); KP.compute(); layout(); };
@@ -773,7 +773,7 @@ const show = KP.show = v => { S.playing = false; $('lab').hidden = v !== 'lab'; 
 const NAV = [['lab', 'Parapet|Windowsill'], ['exps', 'Doświadczenia|Experiments'], ['tasks', 'Zadania|Tasks'], ['cases', 'Zepsuta reguła|Broken rule'], ['garden', 'Ogród|Garden'], ['book', 'Dziennik|Journal'], ['atlas', 'Gatunki i reguły|Species and rules'], ['teacher', 'Nauczyciel|Teacher']];
 KP.go = (v, arg) => { S.view = v; KP.redraw = null; if (v === 'lab') KP.lab('free'); else { show('page'); KP.pages[v](arg); } nav(v); };
 const nav = KP.nav = v => { S.nav = v; $('nav').replaceChildren(...NAV.map(([k, n]) => btn(n, () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); KP.go(k); }, { 'aria-current': v === k ? 'page' : null }))); };
-const refresh = () => { document.documentElement.lang = K.lang; document.body.classList.toggle('big', store.big); document.title = L('KapiSimPlant – roślina w doniczce jako układ reguł|KapiSimPlant – a potted plant as a system of rules');
+const refresh = () => { document.documentElement.lang = K.lang; document.body.classList.toggle('big', store.big); document.title = L('CappySimPlant – roślina w doniczce jako układ reguł|CappySimPlant – a potted plant as a system of rules');
   $('tools').replaceChildren(h('label', { class: 'lvl' }, h('span', { class: 'vh' }, 'Poziom|Level'), h('select', { onchange: e => { store.lv = +e.target.value; store.save(); S.keys = S.mode === 'free' ? null : S.keys; if ($('lab').hidden) KP.go(S.view); else layout(); toast(KP.LEVELS[store.lv].info); } }, [1, 2, 3].map(i => h('option', { value: i, selected: i === store.lv }, KP.LEVELS[i].name)))), btn([], () => { store.big = !store.big; store.save(); refresh(); S.dirty = true; if (!$('lab').hidden) layout(); }, { class: 'tool', 'aria-pressed': store.big, title: 'Tryb na rzutnik|Projector mode', 'aria-label': 'Tryb na rzutnik|Projector mode' }), btn(K.lang === 'pl' ? 'EN' : 'PL', () => { K.lang = store.lang = K.lang === 'pl' ? 'en' : 'pl'; store.save(); refresh(); if (KP.klasa) KP.klasa.relang(); nav(S.nav); if ($('lab').hidden) (KP.redraw || (() => KP.go(S.view)))(); else layout(); }, { class: 'tool', 'aria-label': K.lang === 'pl' ? 'Switch to English' : 'Zmień język na polski', lang: K.lang === 'pl' ? 'en' : 'pl' })); $('tools').querySelector('button').append(ic('screen')); $('note').textContent = L('Model uproszczony, skale umowne. |Simplified model, arbitrary scales. '); };
 KP.route = () => { const m = /^#k=(.+)$/.exec(location.hash); if (KP.klasa && KP.klasa.route()) return; if (!m) return KP.go('lab'); const o = K.unpack(m[1]), bad = () => { toast('Ten link jest uszkodzony. Otwieram parapet.|This link is damaged. Opening the windowsill.'); KP.go('lab'); }; if (!o) return bad(); KP.pages.open(o) || bad(); };
 KP.start = () => { refresh(); addEventListener('hashchange', KP.route); addEventListener('resize', () => { S.dirty = true; }); addEventListener('scroll', () => { S.dirty = true; const p = $('play'); $('fab').classList.toggle('on', !$('lab').hidden && !!p && (p.getBoundingClientRect().bottom < 60 || p.getBoundingClientRect().top > innerHeight)); }, { passive: true }); $('fab').addEventListener('click', () => KP.play(!S.playing));
@@ -782,10 +782,10 @@ KP.start = () => { refresh(); addEventListener('hashchange', KP.route); addEvent
 
 </script>
   <script>
-/* KapiSimPlant – doświadczenia, zadania, diagnoza, ogród, dziennik, atlas i panel nauczyciela. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – doświadczenia, zadania, diagnoza, ogród, dziennik, atlas i panel nauczyciela. © 2026 CappySoft.pl, licencja MIT */
 (function () {
 'use strict';
-const KS = window.KapiCore, K = KS.kit, KP = window.KapiPlant, M = KP.model, S = KP.S, D = KP.draw, { h, s, btn, L, $, num, toast } = K, ic = KP.icon, store = KP.store, P = KP.pages = {}, clone = o => JSON.parse(JSON.stringify(o));
+const KS = window.CappyCore, K = KS.kit, KP = window.KapiPlant, M = KP.model, S = KP.S, D = KP.draw, { h, s, btn, L, $, num, toast } = K, ic = KP.icon, store = KP.store, P = KP.pages = {}, clone = o => JSON.parse(JSON.stringify(o));
 const page = (...x) => $('page').replaceChildren(...x.flat(Infinity).filter(Boolean)), LV = ['', 'łatwe|easy', 'średnie|medium', 'trudne|hard'], stars = n => h('span', { class: 'stars', role: 'img', 'aria-label': L('Gwiazdki: |Stars: ') + n + '/3' }, [1, 2, 3].map(i => ic('star', i <= n ? 'on' : '')));
 const shuffle = (a, seed) => { a = a.slice(); let x = seed || 7; for (let i = a.length - 1; i > 0; i--) { x = (x * 16807 + 11) % 2147483647; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }, seedOf = t => [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99991, 7), potOf = p => clone({ sp: p.sp, env: p.env || {}, events: p.events || [], start: p.start, faults: p.faults });
 const head = (t, lead) => [h('h2', { class: 'big1' }, t), lead ? h('p', { class: 'lead' }, lead) : null], back = (t, v) => btn(t, () => KP.go(v), { class: 'link' }), done = (k, v) => { store.done[k] = Math.max(store.done[k] || 0, v || 1); store.save(); };
@@ -863,7 +863,7 @@ const garden = KP.garden = () => {
 const condText = p => { const e = KP.envOf(p); return Object.keys(KP.FACTORS).filter(k => KP.FACTORS[k].lv <= store.lv || k in p.env).filter(k => !['spin', 'block', 'hue', 'flash'].includes(k) || e[k]).map(k => L(KP.FACTORS[k].name) + ': ' + L(KP.FACTORS[k].t(e[k]))); };
 KP.addJournal = o => { const ks = (o.keys || S.keys || store.keys[store.lv]).slice(0, 6), v = S.trs.map(t => t && KP.at(t, S.days * 24)), sig = k => !!M.signals[k]; store.journal.unshift({ date: new Date().toISOString().slice(0, 10), title: o.title, hyp: o.hyp || '', ok: o.ok == null ? null : !!o.ok, note: (o.note || '').slice(0, 400), days: S.days, pots: S.pots.map((p, i) => v[i] ? { n: L(KP.SPECIES[p.sp].name), c: condText(p), e: p.events.slice(0, 12).map(e => { const [d, c] = KP.fmtT(e.t); return `${L('dz. |d. ')}${d}, ${c}: ${L(M.events[e.id].name)}`; }), sy: KP.symptoms(v[i]).map(L).join(', ') } : null).filter(Boolean), res: ks.map(k => [L(KP.name(k))].concat(v.filter(Boolean).map(x => Math.round(sig(k) ? x[k] * 100 : x[k])))) }); store.journal = store.journal.slice(0, 40); store.save(); toast('Zapisano w dzienniku.|Saved in the journal.'); };
 P.book = () => page(head('Dziennik doświadczeń|Experiment journal', 'Zapisane doświadczenia zostają tylko w tej przeglądarce. Dopisz wniosek i wydrukuj kartę.|Saved experiments stay only in this browser. Add a conclusion and print the card.'), store.journal.length ? null : h('div', { class: 'panel' }, h('p', null, 'Dziennik jest jeszcze pusty. Zrób doświadczenie i wciśnij „Zapisz w dzienniku”.|The journal is still empty. Do an experiment and press “Save in the journal”.'), btn('Wybierz doświadczenie|Choose an experiment', () => KP.go('exps'), { class: 'go' })), store.journal.map((j, i) => { const t = x => typeof x === 'string' ? document.createTextNode(x) : '', J = j && typeof j === 'object' && Array.isArray(j.pots) && Array.isArray(j.res) ? j : null; if (!J) return null; return h('article', { class: 'panel jr' }, h('h3', null, t(J.title)), h('p', { class: 'dim' }, t(J.date), ` · ${+J.days} dni| · ${+J.days} days`), J.hyp ? h('p', null, h('b', null, 'Hipoteza: |Hypothesis: '), t(J.hyp), J.ok == null ? '' : J.ok ? ' (potwierdziła się)| (confirmed)' : ' (nie potwierdziła się)| (not confirmed)') : h('p', { class: 'pr' }, h('b', null, 'Hipoteza: |Hypothesis: '), ' ................................................................'),
-  h('div', { class: 'cols' }, J.pots.map((p, k) => h('div', null, h('b', { class: 'z' + 'ab'[k] }, L('Doniczka |Pot ') + 'AB'[k] + ': ', t(p.n)), h('ul', null, (p.c || []).map(x => h('li', null, t(x))), (p.e || []).map(x => h('li', null, t(x)))), h('p', null, h('b', null, 'Na koniec: |At the end: '), t(p.sy))))), h('div', { class: 'tw' }, h('table', null, h('tr', null, h('th', null, 'Wynik na koniec (0–100)|Result at the end (0–100)'), J.pots.map((_, k) => h('th', null, 'AB'[k]))), J.res.map(r => h('tr', null, r.map((x, k) => h(k ? 'td' : 'th', null, typeof x === 'number' ? num(x) : t(x))))))), h('label', null, h('b', null, 'Wniosek|Conclusion'), h('textarea', { rows: 3, maxlength: 400, oninput: e => { J.note = e.target.value; store.save(); } }, t(J.note))), h('small', { class: 'dim' }, 'KapiSimPlant · model uproszczony, liczby umowne|KapiSimPlant · simplified model, arbitrary numbers'), h('div', { class: 'row np' }, btn('Drukuj tę kartę|Print this card', e => { const a = e.target.closest('article'), ta = a.querySelector('textarea'); ta.textContent = ta.value; document.body.classList.add('pone'); a.classList.add('pthis'); print(); a.classList.remove('pthis'); document.body.classList.remove('pone'); }, { class: 'go' }), delBtn(i))); }));
+  h('div', { class: 'cols' }, J.pots.map((p, k) => h('div', null, h('b', { class: 'z' + 'ab'[k] }, L('Doniczka |Pot ') + 'AB'[k] + ': ', t(p.n)), h('ul', null, (p.c || []).map(x => h('li', null, t(x))), (p.e || []).map(x => h('li', null, t(x)))), h('p', null, h('b', null, 'Na koniec: |At the end: '), t(p.sy))))), h('div', { class: 'tw' }, h('table', null, h('tr', null, h('th', null, 'Wynik na koniec (0–100)|Result at the end (0–100)'), J.pots.map((_, k) => h('th', null, 'AB'[k]))), J.res.map(r => h('tr', null, r.map((x, k) => h(k ? 'td' : 'th', null, typeof x === 'number' ? num(x) : t(x))))))), h('label', null, h('b', null, 'Wniosek|Conclusion'), h('textarea', { rows: 3, maxlength: 400, oninput: e => { J.note = e.target.value; store.save(); } }, t(J.note))), h('small', { class: 'dim' }, 'CappySimPlant · model uproszczony, liczby umowne|CappySimPlant · simplified model, arbitrary numbers'), h('div', { class: 'row np' }, btn('Drukuj tę kartę|Print this card', e => { const a = e.target.closest('article'), ta = a.querySelector('textarea'); ta.textContent = ta.value; document.body.classList.add('pone'); a.classList.add('pthis'); print(); a.classList.remove('pthis'); document.body.classList.remove('pone'); }, { class: 'go' }), delBtn(i))); }));
 const delBtn = i => { let sure = false; const b = btn('Usuń|Delete', () => { if (!sure) { sure = true; b.textContent = L('Na pewno usunąć?|Really delete?'); setTimeout(() => { sure = false; b.textContent = L('Usuń|Delete'); }, 3500); return; } store.journal.splice(i, 1); store.save(); P.book(); }); return b; };
 
 /* ---------- atlas ---------- */
@@ -896,14 +896,14 @@ KP.REVIEW = ['Długość dnia, przy której zakwita szpinak (w modelu noc króts
 
 </script>
   <script>
-/* KapiRoom 1.1 – pokoje klasowe bez kont i bez własnego serwera, w jednym pliku bez zależności.
+/* CappyRoom 1.1 – pokoje klasowe bez kont i bez własnego serwera, w jednym pliku bez zależności.
    Prowadzący (rzutnik) jest źródłem prawdy; uczestnicy dołączają kodem, linkiem albo kodem QR.
    Treść jest szyfrowana między przeglądarkami. Publiczne brokery MQTT widzą tylko szyfrogramy, a gdy sieć pozwala,
    dane idą bezpośrednio (WebRTC). Opis API, modelu bezpieczeństwa i ograniczeń: README.md.
-   Klient MQTT i pomysł z przekaźnikiem: KapiPlanner; generator QR: CappyCad (oba CappySoft.pl, MIT).
+   Klient MQTT i pomysł z przekaźnikiem: CappyPlanner; generator QR: CappyCad (oba CappySoft.pl, MIT).
    Licencja MIT. © 2026 CappySoft.pl */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.KapiRoom = factory();
+  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.CappyRoom = factory();
 })(typeof self !== 'undefined' ? self : globalThis, function () {
 'use strict';
 const VERSION = '1.1.0';
@@ -984,7 +984,7 @@ class Emitter {
   /** nasłuch; zwraca funkcję, która go wyłącza */
   on(ev, fn) { for (const e of ev.split(' ')) { if (!this._l.has(e)) this._l.set(e, new Set()); this._l.get(e).add(fn); } return () => this.off(ev, fn); }
   off(ev, fn) { for (const e of ev.split(' ')) { const s = this._l.get(e); if (s) s.delete(fn); } }
-  emit(ev, arg) { const s = this._l.get(ev); if (s) for (const fn of [...s]) { try { fn(arg); } catch (e) { console.error('KapiRoom:', ev, e); } } }
+  emit(ev, arg) { const s = this._l.get(ev); if (s) for (const fn of [...s]) { try { fn(arg); } catch (e) { console.error('CappyRoom:', ev, e); } } }
 }
 /** zegar, który nie zwalnia w karcie schowanej w tle (Worker); gdy Worker niedostępny – zwykły interwał */
 function ticker(ms, fn) {
@@ -998,7 +998,7 @@ function ticker(ms, fn) {
   const iv = setInterval(fn, ms); return () => clearInterval(iv);
 }
 /** zadania asynchroniczne po kolei, żeby wiadomości się nie wyprzedzały */
-const serial = () => { let p = Promise.resolve(); return fn => (p = p.then(fn).catch(e => { if (!e || !/^(Operation|Data|Syntax)Error$/.test(e.name)) console.warn('KapiRoom:', e); })); };
+const serial = () => { let p = Promise.resolve(); return fn => (p = p.then(fn).catch(e => { if (!e || !/^(Operation|Data|Syntax)Error$/.test(e.name)) console.warn('CappyRoom:', e); })); };
 
 /* ============ kryptografia ============ */
 const EC = { name: 'ECDH', namedCurve: 'P-256' }, DS = { name: 'ECDSA', namedCurve: 'P-256' }, SG = { name: 'ECDSA', hash: 'SHA-256' };
@@ -1710,7 +1710,7 @@ class Host extends Emitter {
   _unique(n, me) { const t = new Set([...this._people.values()].filter(p => p !== me).map(p => p.nick && p.nick.toLowerCase())); let k = n; for (let i = 2; t.has(k.toLowerCase()); i++) k = n + ' ' + i; return k; }
   _smallest() { const c = new Map(this._teams.map(t => [t.id, 0])); for (const p of this._people.values()) if (c.has(p.team)) c.set(p.team, c.get(p.team) + 1); return [...c].sort((a, b) => a[1] - b[1])[0][0]; }
   _view(p) { return { id: p.id, nick: p.nick, want: p.want, team: p.team, pilot: p.pilot, role: this._roleOf(p), online: p.on, version: p.ver || '', via: dcOpen(p) ? 'p2p' : 'relay', data: p.data }; }
-  _need(id) { const p = this._people.get(id); if (!p) throw new Error('KapiRoom: nie ma uczestnika ' + id); return p; }
+  _need(id) { const p = this._people.get(id); if (!p) throw new Error('CappyRoom: nie ma uczestnika ' + id); return p; }
 
   /* ---- API: pokój ---- */
   /** kod do pokazania na rzutniku, np. K7MX-4QTR */
@@ -1777,7 +1777,7 @@ class Host extends Emitter {
   /* ---- API: głosowanie ---- */
   /** { question, options: [{ id, text, ... }], seconds, anonymous, pick, allowChange, autoClose, meta, validate(osoba, wybór) } */
   openRound(o) {
-    if (this._round && this._round.open) this.closeRound('replaced'); const opts = (o.options || []).map((x, i) => (typeof x === 'object' ? Object.assign({}, clone(x), { id: String(x.id != null ? x.id : i) }) : { id: String(i), text: String(x) })); if (opts.length < 2 || new Set(opts.map(x => x.id)).size !== opts.length) throw new Error('KapiRoom: runda potrzebuje co najmniej dwóch odpowiedzi o różnych id');
+    if (this._round && this._round.open) this.closeRound('replaced'); const opts = (o.options || []).map((x, i) => (typeof x === 'object' ? Object.assign({}, clone(x), { id: String(x.id != null ? x.id : i) }) : { id: String(i), text: String(x) })); if (opts.length < 2 || new Set(opts.map(x => x.id)).size !== opts.length) throw new Error('CappyRoom: runda potrzebuje co najmniej dwóch odpowiedzi o różnych id');
     this._round = { id: b64(rnd(6)), question: o.question == null ? '' : clone(o.question), options: opts, open: true, startedAt: Date.now(), endsAt: o.seconds ? Date.now() + o.seconds * 1000 : 0, anonymous: !!o.anonymous, pick: Math.max(1, Math.min(opts.length, o.pick || 1)), allowChange: !o.anonymous && o.allowChange !== false, autoClose: !!o.autoClose, meta: clone(o.meta), result: null, votes: new Map(), voted: new Set(), tally: {}, why: '', validate: o.validate || null };
     this._touch('v'); this.emit('round', this.round); return this.round;
   }
@@ -2002,7 +2002,7 @@ return {
 
 </script>
   <script>
-/* KapiSimCore – tryb klasowy na KapiRoom: nauczyciel wysyła przypadek z zepsutą regułą, klasa bada go na telefonach i głosuje. © 2026 CappySoft.pl, licencja MIT
+/* CappySimCore – tryb klasowy na CappyRoom: nauczyciel wysyła przypadek z zepsutą regułą, klasa bada go na telefonach i głosuje. © 2026 CappySoft.pl, licencja MIT
    Usterka zostaje na komputerze prowadzącego aż do odsłonięcia. Telefony dostają tylko warunki i policzony przebieg (same liczby).
    Adapter aplikacji A:
      app, url                     nazwa pokoju i publiczny adres
@@ -2019,7 +2019,7 @@ return {
      home()                       powrót do zwykłej pracy */
 (function (root) {
 'use strict';
-const KS = root.KapiCore;
+const KS = root.CappyCore;
 /* ---------- przebieg w krótkim zapisie: 4096 poziomów, dwa znaki na próbkę ---------- */
 const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', POS = {}; [...AB].forEach((c, i) => { POS[c] = i; });
 KS.packTrace = (tr, keys) => { const n = tr.t.length, o = { n, t0: tr.t[0], t1: tr.t[n - 1], k: {} }; keys.forEach(k => { let lo = Infinity, hi = -Infinity; for (const x of tr[k]) { if (x < lo) lo = x; if (x > hi) hi = x; } const r = x => Math.round(x * 1e4) / 1e4; if (hi - lo < 1e-6) { o.k[k] = [r(lo), r(lo), '']; return; } let s = ''; for (const x of tr[k]) { const q = Math.round((x - lo) / (hi - lo) * 4095); s += AB[q >> 6] + AB[q & 63]; } o.k[k] = [r(lo), r(hi), s]; }); return o; };
@@ -2034,7 +2034,7 @@ if (typeof module !== 'undefined') module.exports = KS;
 if (typeof document === 'undefined') return;
 
 KS.klasa = A => {
-  const K = KS.kit, { h, btn, L, toast } = K, KR = root.KapiRoom, R = { on: !!KR, host: null, guest: null, cur: null, n: 0, err: '', pick: {}, sel: 'rnd', open: false }; if (!KR) return null;
+  const K = KS.kit, { h, btn, L, toast } = K, KR = root.CappyRoom, R = { on: !!KR, host: null, guest: null, cur: null, n: 0, err: '', pick: {}, sel: 'rnd', open: false }; if (!KR) return null;
   document.head.append(h('style', null, '.kbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 18px;background:#fff;border-bottom:3px solid var(--ink)}.kbar b{font-variant-numeric:tabular-nums}.kbar .sp{flex:1}.kbar button{min-height:44px}.kbars{display:grid;gap:10px;list-style:none;padding:0;margin:0}.kbars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end}.kbars i{grid-column:1/-1;display:block;height:16px;border-radius:4px;background:#8a968f;min-width:3px}.kbars .ok i{background:#2b7a35}.kbars .ok span{font-weight:700}.kone{display:grid;gap:16px}.kbig{font-size:2.6em;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.kform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;align-items:end}.kform label{display:grid;gap:4px;min-width:0}.kform select,.kform button{min-height:46px;width:100%;font-size:16px}.kform button:disabled{opacity:.5;cursor:default}.kerr{color:#9b1c1c}@media(max-width:640px){.kbar{padding:6px 10px;gap:6px 8px}.kbar .sp{flex:1 0 0}.kbar button{padding:4px 10px}.kbar span{font-size:.92em}}@media print{.kbar{display:none}}'));
   const PUB = A.url, local = () => /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:';
   const cfg = () => { const c = { app: A.app, nicks: 'generated', lang: K.lang }, q = new URLSearchParams(location.search); if (location.protocol === 'file:') c.joinUrl = PUB; if (local() && q.has('local')) c.local = true; if (local() && /^\d+$/.test(q.get('broker') || '')) c.brokers = ['ws://127.0.0.1:' + q.get('broker')]; return c; };
@@ -2118,16 +2118,16 @@ KS.klasa = A => {
 
 </script>
   <script>
-/* KapiSimPlant – tryb klasowy: co wolno wysłać na telefony i jak pokazać przypadek z gotowego przebiegu. Zasady są w core/klasa.js. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – tryb klasowy: co wolno wysłać na telefony i jak pokazać przypadek z gotowego przebiegu. Zasady są w core/klasa.js. © 2026 CappySoft.pl, licencja MIT */
 (function () {
 'use strict';
-const KS = window.KapiCore, K = KS.kit, KP = window.KapiPlant, M = KP.model, S = KP.S, P = KP.pages, { $, h, btn } = K, KEYS = Object.keys(M.q).concat(Object.keys(M.signals)), clone = o => JSON.parse(JSON.stringify(o));
+const KS = window.CappyCore, K = KS.kit, KP = window.KapiPlant, M = KP.model, S = KP.S, P = KP.pages, { $, h, btn } = K, KEYS = Object.keys(M.q).concat(Object.keys(M.signals)), clone = o => JSON.parse(JSON.stringify(o));
 const text = (x, n) => typeof x === 'string' ? x.replace(/\|/g, '/').slice(0, n).trim() : '', only = a => a[Math.floor(Math.random() * a.length)], sick = c => Object.assign(clone(c.pot), { faults: [c.fault] });
 const lab = (pub, o, extra) => { S.view = 'cases'; const A = clone(pub.pot), B = clone(pub.pot); if (extra.fault) A.faults = [extra.fault]; KP.lab('case', { pots: [A, B], days: pub.days, ext: extra.tr ? [extra.tr, null] : null, cfg: { lock: true }, keys: KP.store.lv > 1 ? ['water', 'soil', 'stoma', 'sugar', 'height', 'aba'] : ['water', 'soil', 'sugar', 'height', 'green', 'branch'], tab: 'charts', brief: b => { b.hidden = false; b.className = 'card0'; b.replaceChildren(...o.brief().flat(Infinity).filter(Boolean)); } }); if (extra.fault) { S.solved = true; KP.layout(); } KP.nav('cases'); };
 /* próbki co godzinę zamieniamy na co pół godziny, a warunki dokładamy z rośliny zdrowej: są te same */
 const dense = (tr, pub) => { const H = KP.trace(pub.pot, pub.days, 0.5), o = { t: H.t, keys: H.keys }; H.keys.forEach(k => { o[k] = tr[k] ? new Array(H.t.length) : H[k]; }); const c = { t: tr.t, keys: KEYS, bend: tr.bend }; KEYS.forEach(k => { c[k] = tr[k]; }); H.t.forEach((t, i) => { const v = KP.at(c, t); KEYS.forEach(k => { o[k][i] = v[k]; }); }); return o; };
 KP.klasa = KS.klasa && KS.klasa({
-  app: 'kapisimplant', url: 'https://app.cappysoft.pl/KapiSimPlant/', keys: KEYS, modes: KP.MODES, go: v => KP.go(v), here: () => S.view === 'klasa', home: () => KP.go('lab'), page: (...x) => $('page').replaceChildren(...x.flat(Infinity).filter(Boolean)),
+  app: 'kapisimplant', url: 'https://app.cappysoft.pl/CappySimPlant/', keys: KEYS, modes: KP.MODES, go: v => KP.go(v), here: () => S.view === 'klasa', home: () => KP.go('lab'), page: (...x) => $('page').replaceChildren(...x.flat(Infinity).filter(Boolean)),
   cases: () => KP.CASES.map((c, i) => ({ id: c.id, name: `${i + 1}. ` + K.L(c.title), c })), mine: () => P.mine ? P.mine() : null, random: () => only(KP.CASES.filter(c => c.lvl <= KP.store.lv)),
   pub: c => ({ title: c.own ? text(c.title, 80) : '', story: c.own ? text(c.story, 400) : '', pot: { sp: c.pot.sp, env: c.pot.env, events: c.pot.events, start: c.pot.start }, days: c.days, rules: KP.suspects(Object.assign({}, c, { id: null, title: 'r' + Math.random() })).map(r => r.id) }),
   clean: p => { if (!p || typeof p !== 'object' || !p.pot || !Array.isArray(p.rules)) return null; const pot = KP.cleanPot(p.pot); return { title: text(p.title, 80) || 'Co się stało z rośliną A?|What happened to plant A?', story: text(p.story, 400) || 'Obie rośliny mają te same warunki, ale w roślinie A jedna reguła działa źle. Porównaj wykresy, zbadaj hormony i wskaż tę regułę.|Both plants have the same conditions, but in plant A one rule works badly. Compare the charts, test the hormones and point to that rule.', pot, days: KP.cleanDays(p.days), rules: p.rules.filter(r => typeof r === 'string' && KP.rule(r, pot.sp)) }; },

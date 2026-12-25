@@ -1,4 +1,4 @@
-/* KapiSimPlant – zadania, zepsute reguły, ogród, scenariusze i źródła. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – zadania, zepsute reguły, ogród, scenariusze i źródła. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
 const KP = root.KapiPlant, P = KP.P, ev = KP.ev, GREEN = KP.GREENFRUIT;

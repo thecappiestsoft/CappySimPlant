@@ -1,7 +1,7 @@
-/* KapiSimCore – wspólne drobiazgi interfejsu: elementy, dwa języki, zapis, linki, CSV i wykres. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimCore – wspólne drobiazgi interfejsu: elementy, dwa języki, zapis, linki, CSV i wykres. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
-const KS = root.KapiCore, K = KS.kit = {};
+const KS = root.CappyCore, K = KS.kit = {};
 K.lang = 'pl';
 /* „po polsku|in English” */
 K.L = s => { if (s == null) return ''; s = String(s); const i = s.indexOf('|'); return i < 0 ? s : K.lang === 'en' ? s.slice(i + 1) : s.slice(0, i); };

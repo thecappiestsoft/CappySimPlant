@@ -1,11 +1,11 @@
-# KapiSimPlant – rozbudowany plan
+# CappySimPlant – rozbudowany plan
 
-Punkt wyjścia: „Pomysł CappySoft 2026-12-22 – KapiSimPlant”. Ten dokument mówi, co dokładnie powstaje.
+Punkt wyjścia: „Pomysł CappySoft 2026-12-22 – CappySimPlant”. Ten dokument mówi, co dokładnie powstaje.
 
 ## Myśl przewodnia
 Parapet z dwiema doniczkami. Roślina wygląda na nieruchomą, a w środku ciągle wybiera: wpuścić CO₂ czy oszczędzać wodę. Uczeń zmienia **jedną rzecz** i porównuje. Aplikacja sama mówi, ile warunków różni doniczki.
 
-## Model (ten sam silnik co KapiSimBody)
+## Model (ten sam silnik co CappySimBody)
 - Czas w godzinach, doświadczenie trwa zwykle 7–30 dni i mija w minutę. Skala 0–100 jest umowna.
 - Wielkości: woda w glebie i w roślinie, cukry, CO₂ w liściu, otwarcie aparatów, nośniki energii (ATP i NADPH), wysokość, liście, korzenie, wygięcie, barwa, pędy boczne, kwiat, owoc, dojrzałość, kondycja.
 - Hormony: kwas abscysynowy, auksyna (z lewej, z prawej, z wierzchołka), giberelina, florigen, etylen.

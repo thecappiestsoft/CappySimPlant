@@ -1,4 +1,4 @@
-/* KapiSimCore – silnik reguł dla KapiSimBody i KapiSimPlant. © 2026 CappySoft.pl, licencja MIT
+/* CappySimCore – silnik reguł dla CappySimBody i CappySimPlant. © 2026 CappySoft.pl, licencja MIT
    Model to zwykłe dane: wielkości, sygnały, części z regułami i zdarzenia. Silnik nie zna biologii i nie używa DOM, więc działa też w Node.
 
    model = {
@@ -14,7 +14,7 @@
    by: ['x','!y'] mnoży tempo przez x i przez (1 – y); lim: ['a','b'] mnoży przez najmniejszy z czynników (prawo minimum). */
 (function (root) {
 'use strict';
-const KS = root.KapiCore = root.KapiCore || {};
+const KS = root.CappyCore = root.CappyCore || {};
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
 const LN2 = Math.log(2);
 

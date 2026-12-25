@@ -34,5 +34,5 @@ jobs:
         run: node tools/bundle.js
       - uses: actions/upload-artifact@v4
         with:
-          name: KapiSimPlant
+          name: CappySimPlant
           path: dist/

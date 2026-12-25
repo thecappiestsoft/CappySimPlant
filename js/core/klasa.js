@@ -1,4 +1,4 @@
-/* KapiSimCore – tryb klasowy na KapiRoom: nauczyciel wysyła przypadek z zepsutą regułą, klasa bada go na telefonach i głosuje. © 2026 CappySoft.pl, licencja MIT
+/* CappySimCore – tryb klasowy na CappyRoom: nauczyciel wysyła przypadek z zepsutą regułą, klasa bada go na telefonach i głosuje. © 2026 CappySoft.pl, licencja MIT
    Usterka zostaje na komputerze prowadzącego aż do odsłonięcia. Telefony dostają tylko warunki i policzony przebieg (same liczby).
    Adapter aplikacji A:
      app, url                     nazwa pokoju i publiczny adres
@@ -15,7 +15,7 @@
      home()                       powrót do zwykłej pracy */
 (function (root) {
 'use strict';
-const KS = root.KapiCore;
+const KS = root.CappyCore;
 /* ---------- przebieg w krótkim zapisie: 4096 poziomów, dwa znaki na próbkę ---------- */
 const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', POS = {}; [...AB].forEach((c, i) => { POS[c] = i; });
 KS.packTrace = (tr, keys) => { const n = tr.t.length, o = { n, t0: tr.t[0], t1: tr.t[n - 1], k: {} }; keys.forEach(k => { let lo = Infinity, hi = -Infinity; for (const x of tr[k]) { if (x < lo) lo = x; if (x > hi) hi = x; } const r = x => Math.round(x * 1e4) / 1e4; if (hi - lo < 1e-6) { o.k[k] = [r(lo), r(lo), '']; return; } let s = ''; for (const x of tr[k]) { const q = Math.round((x - lo) / (hi - lo) * 4095); s += AB[q >> 6] + AB[q & 63]; } o.k[k] = [r(lo), r(hi), s]; }); return o; };
@@ -30,7 +30,7 @@ if (typeof module !== 'undefined') module.exports = KS;
 if (typeof document === 'undefined') return;
 
 KS.klasa = A => {
-  const K = KS.kit, { h, btn, L, toast } = K, KR = root.KapiRoom, R = { on: !!KR, host: null, guest: null, cur: null, n: 0, err: '', pick: {}, sel: 'rnd', open: false }; if (!KR) return null;
+  const K = KS.kit, { h, btn, L, toast } = K, KR = root.CappyRoom, R = { on: !!KR, host: null, guest: null, cur: null, n: 0, err: '', pick: {}, sel: 'rnd', open: false }; if (!KR) return null;
   document.head.append(h('style', null, '.kbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 18px;background:#fff;border-bottom:3px solid var(--ink)}.kbar b{font-variant-numeric:tabular-nums}.kbar .sp{flex:1}.kbar button{min-height:44px}.kbars{display:grid;gap:10px;list-style:none;padding:0;margin:0}.kbars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end}.kbars i{grid-column:1/-1;display:block;height:16px;border-radius:4px;background:#8a968f;min-width:3px}.kbars .ok i{background:#2b7a35}.kbars .ok span{font-weight:700}.kone{display:grid;gap:16px}.kbig{font-size:2.6em;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.kform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;align-items:end}.kform label{display:grid;gap:4px;min-width:0}.kform select,.kform button{min-height:46px;width:100%;font-size:16px}.kform button:disabled{opacity:.5;cursor:default}.kerr{color:#9b1c1c}@media(max-width:640px){.kbar{padding:6px 10px;gap:6px 8px}.kbar .sp{flex:1 0 0}.kbar button{padding:4px 10px}.kbar span{font-size:.92em}}@media print{.kbar{display:none}}'));
   const PUB = A.url, local = () => /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:';
   const cfg = () => { const c = { app: A.app, nicks: 'generated', lang: K.lang }, q = new URLSearchParams(location.search); if (location.protocol === 'file:') c.joinUrl = PUB; if (local() && q.has('local')) c.local = true; if (local() && /^\d+$/.test(q.get('broker') || '')) c.brokers = ['ws://127.0.0.1:' + q.get('broker')]; return c; };

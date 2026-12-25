@@ -1,8 +1,8 @@
-# KapiSimPlant
+# CappySimPlant
 
 **Roślina w doniczce jako układ reguł.** Wygina się do światła, rośnie, więdnie i kwitnie, a tydzień mija w pół minuty. Dwie doniczki obok siebie pozwalają zmienić jedną rzecz i zobaczyć, co z tego wyniknie. Działa w przeglądarce, bez instalacji, konta i internetu, po polsku i po angielsku. Dla klas 4–8 i szkoły średniej.
 
-**Uruchom:** otwórz `index.html` albo jednoplikową wersję `dist/KapiSimPlant.html`.
+**Uruchom:** otwórz `index.html` albo jednoplikową wersję `dist/CappySimPlant.html`.
 
 ## Co jest w środku
 
@@ -28,9 +28,9 @@ Nauczyciel zakłada pokój (panel „Nauczyciel” albo ekran diagnozy), klasa w
 
 - `js/model.js` – wielkości, hormony, reguły, zdarzenia i gatunki; `js/content.js` i `js/tasks.js` – doświadczenia, zadania, przypadki, ogród, źródła
 - `js/draw.js` – rysunki, `js/app.js` – parapet, `js/pages.js` – pozostałe ekrany
-- `js/klasa.js` – tryb klasowy, `js/kapi-room.js` – niezmieniona kopia modułu KapiRoom
-- `js/core/` – kopia wspólnego silnika KapiSimCore, tego samego co w KapiSimBody
+- `js/klasa.js` – tryb klasowy, `js/kapi-room.js` – niezmieniona kopia modułu CappyRoom
+- `js/core/` – kopia wspólnego silnika CappySimCore, tego samego co w CappySimBody
 - `node tools/test.js` – testy modelu, usterek i treści
-- `node tools/bundle.js` – buduje `dist/KapiSimPlant.html`
+- `node tools/bundle.js` – buduje `dist/CappySimPlant.html`
 
 To model uproszczony. Liczby i tempo zmian są umowne i nie zastępują prawdziwych pomiarów. Licencja MIT. © 2026 [CappySoft.pl](https://cappysoft.pl)

@@ -1,7 +1,7 @@
-/* KapiSimPlant – warunki, sprawdzanie celów i doświadczenia. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – warunki, sprawdzanie celów i doświadczenia. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
-const KP = root.KapiPlant, KS = root.KapiCore, w = (x, a) => a.find(y => x <= y[0])[1];
+const KP = root.KapiPlant, KS = root.CappyCore, w = (x, a) => a.find(y => x <= y[0])[1];
 /* suwaki: lv – od którego poziomu, t – słowny opis wartości */
 KP.FACTORS = {
   light: { lv: 1, min: 0, max: 1, step: 0.05, icon: 'sun', name: 'Światło|Light', t: x => w(x, [[0.01, 'ciemno|dark'], [0.2, 'bardzo słabe|very weak'], [0.45, 'słabe|weak'], [0.7, 'średnie|medium'], [1, 'mocne|strong']]) },

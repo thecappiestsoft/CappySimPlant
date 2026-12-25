@@ -1,4 +1,4 @@
-/* KapiSimPlant – parapet i etykiety na torebkach z nasionami. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – parapet i etykiety na torebkach z nasionami. © 2026 CappySoft.pl, licencja MIT */
 :root{--ink:#16351f;--dim:#4c6353;--line:#c3d3b8;--bg:#e8f1df;--card:#fff;--sun:#ffcf33;--berry:#b01d55;--a:#c2410c;--b:#1d4ed8;--band:#dcefc9;--font:"Trebuchet MS","Segoe UI",system-ui,sans-serif;--slab:Rockwell,"Roboto Slab","Rockwell Nova","Bookman Old Style",Georgia,serif}
 *{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);min-height:100vh;display:flex;flex-direction:column}body.big{font-size:20px}
 h1,h2,h3{font-family:var(--slab);line-height:1.2;margin:0}h2{font-size:1.4em}h3{font-size:1.06em}p{margin:0}ul,ol{margin:0;padding-left:1.3em}a{color:var(--b)}

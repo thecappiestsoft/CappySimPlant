@@ -1,7 +1,7 @@
-/* KapiSimPlant – model rośliny w doniczce. Skala 0–100 jest umowna, czas w godzinach od północy pierwszego dnia. © 2026 CappySoft.pl, licencja MIT */
+/* CappySimPlant – model rośliny w doniczce. Skala 0–100 jest umowna, czas w godzinach od północy pierwszego dnia. © 2026 CappySoft.pl, licencja MIT */
 (function (root) {
 'use strict';
-const KP = root.KapiPlant = root.KapiPlant || {}, KS = root.KapiCore, clamp = KS.clamp, R = [];
+const KP = root.KapiPlant = root.KapiPlant || {}, KS = root.CappyCore, clamp = KS.clamp, R = [];
 
 const q = {
   soil: { v: 60, norm: [22, 85], name: 'Woda w glebie|Water in the soil', color: '#8a5a3c', lv: 1 },
