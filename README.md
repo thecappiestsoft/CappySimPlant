@@ -1,5 +1,7 @@
 # CappySimPlant
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappySimPlant na CappySoft.pl](https://cappysoft.pl/2026/12/25/cappysimplant/)
+
 **Roślina w doniczce jako układ reguł.** Wygina się do światła, rośnie, więdnie i kwitnie, a tydzień mija w pół minuty. Dwie doniczki obok siebie pozwalają zmienić jedną rzecz i zobaczyć, co z tego wyniknie. Działa w przeglądarce, bez instalacji, konta i internetu, po polsku i po angielsku. Dla klas 4–8 i szkoły średniej.
 
 **Uruchom:** otwórz `index.html` albo jednoplikową wersję `dist/CappySimPlant.html`.
