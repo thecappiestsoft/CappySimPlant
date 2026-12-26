@@ -23,6 +23,7 @@
 Nauczyciel zakłada pokój (panel „Nauczyciel” albo ekran diagnozy), klasa wchodzi kodem, linkiem lub QR. Wszyscy badają na telefonach ten sam przypadek i wysyłają diagnozę: regułę i rodzaj usterki. Rozkład odpowiedzi pokazuje się dopiero po odsłonięciu.
 
 - Usterkę zna tylko komputer nauczyciela. Telefony dostają warunki i policzony przebieg. Kto ma dostęp do kodu, może jednak odtworzyć model u siebie i porównywać usterki po kolei.
+- Na telefonie widać jedną część naraz. Dolny pasek przełącza: Zadanie, Rośliny, Warunki, Badanie.
 - Pokój wymaga internetu i otwartej karty nauczyciela. Szkolny filtr może blokować publiczne serwery pośredniczące. Widzą one adresy IP, ale nie treść.
 - Bez kont i nazwisk: pseudonimy są losowane. Cała reszta aplikacji działa bez pokoju i bez internetu.
 

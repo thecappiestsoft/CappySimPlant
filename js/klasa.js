@@ -7,6 +7,7 @@ const lab = (pub, o, extra) => { S.view = 'cases'; const A = clone(pub.pot), B =
 /* próbki co godzinę zamieniamy na co pół godziny, a warunki dokładamy z rośliny zdrowej: są te same */
 const dense = (tr, pub) => { const H = KP.trace(pub.pot, pub.days, 0.5), o = { t: H.t, keys: H.keys }; H.keys.forEach(k => { o[k] = tr[k] ? new Array(H.t.length) : H[k]; }); const c = { t: tr.t, keys: KEYS, bend: tr.bend }; KEYS.forEach(k => { c[k] = tr[k]; }); H.t.forEach((t, i) => { const v = KP.at(c, t); KEYS.forEach(k => { o[k][i] = v[k]; }); }); return o; };
 KP.klasa = KS.klasa && KS.klasa({
+  parts: [['Zadanie|Task', '#brief'], ['Rośliny|Plants', '.lab>.left>:not(#cond)'], ['Warunki|Conditions', '#cond'], ['Badanie|Study', '.lab>.right']],
   app: 'kapisimplant', url: 'https://app.cappysoft.pl/CappySimPlant/', keys: KEYS, modes: KP.MODES, go: v => KP.go(v), here: () => S.view === 'klasa', home: () => KP.go('lab'), page: (...x) => $('page').replaceChildren(...x.flat(Infinity).filter(Boolean)),
   cases: () => KP.CASES.map((c, i) => ({ id: c.id, name: `${i + 1}. ` + K.L(c.title), c })), mine: () => P.mine ? P.mine() : null, random: () => only(KP.CASES.filter(c => c.lvl <= KP.store.lv)),
   pub: c => ({ title: c.own ? text(c.title, 80) : '', story: c.own ? text(c.story, 400) : '', pot: { sp: c.pot.sp, env: c.pot.env, events: c.pot.events, start: c.pot.start }, days: c.days, rules: KP.suspects(Object.assign({}, c, { id: null, title: 'r' + Math.random() })).map(r => r.id) }),
