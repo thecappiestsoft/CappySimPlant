@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CappySimPlant – roślina w doniczce jako układ reguł</title>
+<meta name="cappy-a11y" content="v1">
   <meta name="description" content="CappySimPlant – symulator rośliny w przeglądarce: dwie doniczki, 23 doświadczenia, zadania, hormony roślinne i szukanie zepsutej reguły. Za darmo, bez konta. © 2026 CappySoft.pl">
   <meta name="theme-color" content="#16351f">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNjM1MWYiLz48cGF0aCBkPSJNMzIgNDJDMzIgMzAgMzQgMjIgNDAgMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1ZDE4NiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzYgMjZDMzggMTQgNTAgMTIgNTYgMTQgNTQgMjQgNDYgMzAgMzYgMjZaTTMyIDM0QzI4IDIyIDE2IDIwIDkgMjMgMTIgMzMgMjIgMzkgMzIgMzRaIiBmaWxsPSIjN2NjMzVhIi8+PHBhdGggZD0iTTE4IDQwSDQ2TDQzIDU2SDIxWiIgZmlsbD0iI2ZmY2YzMyIvPjxwYXRoIGQ9Ik0xNiAzN0g0OFY0M0gxNloiIGZpbGw9IiNmZmUyN2EiLz48L3N2Zz4NCg==" type="image/svg+xml">
@@ -38,6 +39,14 @@ footer{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;pa
 @media(max-width:640px){.top{padding:8px 12px}.top nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.top nav button{white-space:nowrap;flex:none}#tools{margin-left:auto}#tools select{max-width:124px}.lab,.page{padding:12px 10px 30px}.big1{font-size:1.5em}.card0,.panel,.right{padding:12px}.sill{gap:6px}.pot figcaption{padding:6px}.pot select{padding:4px}.grid{grid-template-columns:1fr 1fr;gap:0 14px}.grid>span:first-child,.grid>b{display:none}.grid .fn{grid-column:1/-1;margin-top:8px}.grid.one .sl,.grid.one .fix{grid-column:1/-1}.sl{grid-template-columns:1fr;gap:0}.sl output{margin-top:-6px}.trans{gap:8px}.trans>input{flex-basis:100%;order:-1}.form,.opts.two,.lim{grid-template-columns:minmax(0,1fr)}.zooms{gap:8px}.fore{gap:4px}.fore li{padding:5px 2px;font-size:.76em}.chead button{flex:1 1 auto}.cards.small,.cards{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top,footer,#toast,#fab,.np,.lead{display:none!important}body{background:#fff;font-size:11.5pt}.pone .page>*{display:none}.pone .page>.pthis{display:grid!important}.pr{display:block}textarea{border:1px solid #000;min-height:35mm}.panel{padding:0}}
+
+</style>
+<style>
+/* cappy-a11y v1 – wspólna warstwa */
+.a11y-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h1:focus, h2:focus { outline: none; }
+.a11y-skok { position: fixed; left: 8px; top: 8px; z-index: 99; padding: 10px 16px; border-radius: 8px; background: #fff; color: #111; font-weight: 700; } .a11y-skok:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+main:focus, [role=main]:focus { outline: none; }
 
 </style>
 </head>
@@ -687,7 +696,8 @@ let ct; const later = () => { clearTimeout(ct); ct = setTimeout(KP.compute, 60);
 const at = KP.at = (tr, t) => { const n = tr.t.length, q = clamp(t / (tr.t[n - 1] || 1), 0, 1) * (n - 1), i = Math.min(n - 2, Math.floor(q)), k = q - i, v = {}; tr.keys.forEach(x => { const a = tr[x][i], b = tr[x][i + 1]; v[x] = a + (b - a) * k; }); if (Math.abs(v.bend - tr.bend[i]) > 12) v.bend = tr.bend[i]; return v; };
 KP.setT = t => { S.t = clamp(t, 0, S.days * 24); S.dirty = true; if (S.t >= S.days * 24 - 1e-6) { S.playing = false; transport(); if (KP.onEnd) KP.onEnd(); } };
 /* po końcu pokazujemy południe ostatniego dnia i całe wykresy: nocą niewiele widać */
-const finish = () => { KP.setT(S.days * 24); S.cfg.reveal = true; S.t = S.days * 24 - 12; S.dirty = true; transport(); };
+const wynik = () => { if (window.announce) announce(L('Koniec doświadczenia. |The experiment is over. ') + S.trs.map((tr, i) => tr ? L(`Doniczka ${'AB'[i]}: |Pot ${'AB'[i]}: `) + KP.symptoms(at(tr, S.days * 24 - 12)).map(L).join(', ') : '').filter(Boolean).join('. ')); };
+const finish = () => { wynik(); KP.setT(S.days * 24); S.cfg.reveal = true; S.t = S.days * 24 - 12; S.dirty = true; transport(); };
 KP.finish = finish; KP.play = p => { if (S.cfg.wait && p) { toast('Najpierw wybierz hipotezę.|Choose a hypothesis first.'); return; } if (p && (S.cfg.reveal || S.t >= S.days * 24 - 1e-6)) S.t = 9; if (p) S.cfg.reveal = false; S.playing = p; S.dirty = true; transport(); };
 
 /* ---------- objawy ---------- */
@@ -724,7 +734,9 @@ const buildCharts = () => {
   fill($('panel'), h('div', { class: 'leg' }, h('span', { class: 'la' }, 'Doniczka A|Pot A'), two() ? h('span', { class: 'lb' }, S.mode === 'case' ? 'Doniczka B (zdrowa)|Pot B (healthy)' : 'Doniczka B|Pot B') : null, h('span', { class: 'ln' }, 'zakres zdrowej rośliny|healthy range')), box, pick, h('p', { class: 'dim sm' }, 'Model uproszczony. Skala 0–100 jest umowna i nie zastępuje prawdziwych pomiarów.|Simplified model. The 0–100 scale is arbitrary and does not replace real measurements.')); S.dirty = true;
 };
 const paintCharts = () => charts.forEach(c => { const r = c.cv.getBoundingClientRect(); if (r.bottom < -40 || r.top > innerHeight + 40) return; const t = S.t, cut = tr => { const n = S.cfg.reveal ? tr.t.length : Math.floor(t * 2) + 1; return { t: tr.t.slice(0, n), y: tr[c.k].slice(0, n) }; }, sr = []; S.trs.forEach((tr, i) => { if (tr) sr.push(Object.assign(cut(tr), { color: COL[i], w: store.big ? 4 : 2.6, dash: i ? [7, 4] : null })); });
-  const cross = S.cross != null && (S.cfg.reveal || S.cross <= t) ? S.cross : null; K.chart(c.cv, Object.assign(KP.chartOpt(c.k, S.days), { series: sr.reverse(), cross, now: t })); S.trs.forEach((tr, i) => { if (!tr) return; const v = at(tr, cross == null ? t : cross)[c.k]; (i ? c.vb : c.va).textContent = 'AB'[i] + ' ' + (isSig(c.k) ? num(v * 100) : num(v)); }); });
+  const cross = S.cross != null && (S.cfg.reveal || S.cross <= t) ? S.cross : null; K.chart(c.cv, Object.assign(KP.chartOpt(c.k, S.days), { series: sr.reverse(), cross, now: t })); S.trs.forEach((tr, i) => { if (!tr) return; const v = at(tr, cross == null ? t : cross)[c.k]; (i ? c.vb : c.va).textContent = 'AB'[i] + ' ' + (isSig(c.k) ? num(v * 100) : num(v)); }); if (!S.playing) opisz(c); });
+/* wykres słowami: początek, koniec, najmniej i najwięcej w pokazanym czasie */
+const opisz = c => { const n = S.cfg.reveal ? Infinity : Math.floor(S.t * 2) + 1, k = isSig(c.k) ? 100 : 1, t = L('Wykres: |Chart: ') + L(KP.name(c.k)) + '. ' + S.trs.map((tr, i) => { if (!tr) return ''; const y = tr[c.k].slice(0, n).map(x => Math.round(x * k)); return L(`Doniczka ${'AB'[i]}: na początku ${y[0]}, na końcu ${y[y.length - 1]}, najmniej ${Math.min(...y)}, najwięcej ${Math.max(...y)}|Pot ${'AB'[i]}: starts at ${y[0]}, ends at ${y[y.length - 1]}, lowest ${Math.min(...y)}, highest ${Math.max(...y)}`); }).filter(Boolean).join('. '); if (c.op !== t) { c.op = t; c.cv.setAttribute('aria-label', t); } };
 /* ---------- zbliżenia ---------- */
 const zooms = () => Object.keys(D.zoom).filter(z => D.zoom[z].lv <= Math.max(2, store.lv));
 const buildZoom = () => { if (!zooms().includes(store.zoom)) store.zoom = 'stoma'; fill($('panel'), h('div', { class: 'seg' }, zooms().map(z => btn(D.zoom[z].name, () => { store.zoom = z; store.save(); buildZoom(); }, { 'aria-pressed': store.zoom === z }))), h('div', { class: 'zooms' + (two() ? '' : ' one') }, [0, 1].filter(i => !i || two()).map(i => h('figure', { class: 'z' + 'ab'[i] }, h('figcaption', null, h('b', null, 'AB'[i]), h('span', { id: 'zc' + i })), s('svg', { viewBox: '0 0 320 230', id: 'z' + i, role: 'img', 'aria-label': D.zoom[store.zoom].name })))), S.mode === 'case' && !S.solved ? h('p', { class: 'note' }, 'Hormony widać tu dopiero po zbadaniu ich na wykresach.|Hormones show here only after you test them on the charts.') : null, h('p', { class: 'dim sm' }, 'Rysunek uproszczony, wielkości nie są w skali.|Simplified drawing, not to scale.')); S.dirty = true; };
@@ -774,7 +786,7 @@ const NAV = [['lab', 'Parapet|Windowsill'], ['exps', 'Doświadczenia|Experiments
 KP.go = (v, arg) => { S.view = v; KP.redraw = null; if (v === 'lab') KP.lab('free'); else { show('page'); KP.pages[v](arg); } nav(v); };
 const nav = KP.nav = v => { S.nav = v; $('nav').replaceChildren(...NAV.map(([k, n]) => btn(n, () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); KP.go(k); }, { 'aria-current': v === k ? 'page' : null }))); };
 const refresh = () => { document.documentElement.lang = K.lang; document.body.classList.toggle('big', store.big); document.title = L('CappySimPlant – roślina w doniczce jako układ reguł|CappySimPlant – a potted plant as a system of rules');
-  $('tools').replaceChildren(h('label', { class: 'lvl' }, h('span', { class: 'vh' }, 'Poziom|Level'), h('select', { onchange: e => { store.lv = +e.target.value; store.save(); S.keys = S.mode === 'free' ? null : S.keys; if ($('lab').hidden) KP.go(S.view); else layout(); toast(KP.LEVELS[store.lv].info); } }, [1, 2, 3].map(i => h('option', { value: i, selected: i === store.lv }, KP.LEVELS[i].name)))), btn([], () => { store.big = !store.big; store.save(); refresh(); S.dirty = true; if (!$('lab').hidden) layout(); }, { class: 'tool', 'aria-pressed': store.big, title: 'Tryb na rzutnik|Projector mode', 'aria-label': 'Tryb na rzutnik|Projector mode' }), btn(K.lang === 'pl' ? 'EN' : 'PL', () => { K.lang = store.lang = K.lang === 'pl' ? 'en' : 'pl'; store.save(); refresh(); if (KP.klasa) KP.klasa.relang(); nav(S.nav); if ($('lab').hidden) (KP.redraw || (() => KP.go(S.view)))(); else layout(); }, { class: 'tool', 'aria-label': K.lang === 'pl' ? 'Switch to English' : 'Zmień język na polski', lang: K.lang === 'pl' ? 'en' : 'pl' })); $('tools').querySelector('button').append(ic('screen')); $('note').textContent = L('Model uproszczony, skale umowne. |Simplified model, arbitrary scales. '); };
+  $('tools').replaceChildren(h('label', { class: 'lvl' }, h('span', { class: 'vh' }, 'Poziom|Level'), h('select', { onchange: e => { store.lv = +e.target.value; store.save(); S.keys = S.mode === 'free' ? null : S.keys; if ($('lab').hidden) KP.go(S.view); else layout(); toast(KP.LEVELS[store.lv].info); } }, [1, 2, 3].map(i => h('option', { value: i, selected: i === store.lv }, KP.LEVELS[i].name)))), btn([], () => { store.big = !store.big; store.save(); refresh(); S.dirty = true; if (!$('lab').hidden) layout(); }, { class: 'tool', 'aria-pressed': store.big, title: 'Tryb na rzutnik|Projector mode', 'aria-label': 'Tryb na rzutnik|Projector mode' }), btn(K.lang === 'pl' ? 'EN' : 'PL', () => { K.lang = store.lang = K.lang === 'pl' ? 'en' : 'pl'; store.save(); refresh(); if (KP.klasa) KP.klasa.relang(); nav(S.nav); if ($('lab').hidden) (KP.redraw || (() => KP.go(S.view)))(); else layout(); }, { class: 'tool', 'aria-label': K.lang === 'pl' ? 'EN, switch to English' : 'PL, zmień język na polski', lang: K.lang === 'pl' ? 'en' : 'pl' })); $('tools').querySelector('button').append(ic('screen')); $('note').textContent = L('Model uproszczony, skale umowne. |Simplified model, arbitrary scales. '); };
 KP.route = () => { const m = /^#k=(.+)$/.exec(location.hash); if (KP.klasa && KP.klasa.route()) return; if (!m) return KP.go('lab'); const o = K.unpack(m[1]), bad = () => { toast('Ten link jest uszkodzony. Otwieram parapet.|This link is damaged. Opening the windowsill.'); KP.go('lab'); }; if (!o) return bad(); KP.pages.open(o) || bad(); };
 KP.start = () => { refresh(); addEventListener('hashchange', KP.route); addEventListener('resize', () => { S.dirty = true; }); addEventListener('scroll', () => { S.dirty = true; const p = $('play'); $('fab').classList.toggle('on', !$('lab').hidden && !!p && (p.getBoundingClientRect().bottom < 60 || p.getBoundingClientRect().top > innerHeight)); }, { passive: true }); $('fab').addEventListener('click', () => KP.play(!S.playing));
   addEventListener('keydown', e => { if (e.code === 'Space' && !$('lab').hidden && !/INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY|A/.test(e.target.tagName)) { e.preventDefault(); KP.play(!S.playing); } }); KP.route(); if (KP.klasa) KP.klasa.start(); requestAnimationFrame(frame); };
@@ -2144,6 +2156,34 @@ KP.klasa = KS.klasa && KS.klasa({
   run: c => KP.trace(sick(c), c.days, 1), open: (pub, tr, o) => lab(pub, o, { tr: dense(tr, pub) }), solved: (pub, fault, o) => lab(pub, o, { fault }), refresh: () => { if (!$('lab').hidden && S.brief && $('brief')) S.brief($('brief')); }
 });
 if (KP.klasa) { P.klasa = () => KP.klasa.view(); KP.klasa.panel = e => { if (e) e.replaceChildren(h('section', { class: 'panel' }, h('h3', null, 'Pokój klasowy|Class room'), h('p', null, 'Wyślij klasie zepsutą regułę na telefony. Każdy bada ją u siebie i wysyła diagnozę, a rozkład odpowiedzi pokażesz jednym przyciskiem.|Send the class a broken rule on their phones. Everyone examines it and sends a diagnosis, and you show the distribution with one button.'), h('div', { class: 'row' }, btn('Otwórz pokój klasowy|Open the class room', () => KP.go('klasa'), { class: 'go' })))); }; }
+})();
+
+</script>
+<script>
+/* cappy-a11y v1 – wspólna warstwa CappySoft (kopia lokalna, bez zależności z sieci). Nie zmienia zasad działania aplikacji. */
+(function () {
+'use strict';
+const $$ = (q, r = document) => [...r.querySelectorAll(q)], FOK = 'button,a[href],input,select,textarea,summary,[tabindex="0"]';
+const box = document.createElement('div'); box.id = 'a11y-polite'; box.className = 'a11y-sr'; box.setAttribute('role', 'status'); document.body.append(box);
+/* ogłoszenie dla czytnika ekranu */
+window.announce = t => { box.textContent = ''; clearTimeout(announce.t); announce.t = setTimeout(() => { box.textContent = t; }, 60); };
+
+/* Ekrany są rysowane od nowa po każdej zmianie. Fokus klawiatury wraca na ten sam przycisk, a po przejściu na inny ekran trafia na jego nagłówek. */
+let last = null, klaw = false; const opis = e => (e.getAttribute('aria-label') || e.textContent || '').trim(), klasa = e => (e.getAttribute('class') || '').split(' ')[0], seen = e => e.getClientRects().length > 0 && !e.disabled;
+const lost = () => !document.activeElement || document.activeElement === document.body, naglowek = () => $$('main h1, main h2, h1').find(seen);
+const zap = e => { if (!(e instanceof Element) || e === document.body || !e.matches(FOK)) return; let r = e.parentElement; while (r && !r.id) r = r.parentElement; const t = opis(e), g = naglowek(); last = { e, tag: e.tagName, kl: klasa(e), t, r: r ? r.id : '', n: $$(e.tagName).filter(x => opis(x) === t).indexOf(e), i: r ? $$(e.tagName, r).filter(x => klasa(x) === klasa(e)).indexOf(e) : -1, h: g ? g.textContent : '' }; };
+document.addEventListener('focusin', e => zap(e.target)); for (const k of ['keydown', 'click']) document.addEventListener(k, e => { if (k === 'keydown') klaw = true; if (klaw) zap(document.activeElement); }, true); document.addEventListener('pointerdown', () => { klaw = false; }, true);
+document.addEventListener('focusout', e => { const t = e.target; setTimeout(() => { if (!last || last.e !== t || !t.isConnected || !lost()) return; if (seen(t)) last = null; else wroc(); }); });
+const wroc = () => {
+  if (!klaw || !last || last.e.isConnected && seen(last.e) || !lost() || document.querySelector('dialog[open]')) return; const l = last, same = $$(l.tag).filter(x => seen(x) && opis(x) === l.t); let z = same[Math.min(l.n, same.length - 1)]; const g = naglowek();
+  if (!z && g && g.textContent !== l.h) { g.tabIndex = -1; z = g; } if (!z && l.r && document.getElementById(l.r)) { const p = $$(l.tag, document.getElementById(l.r)).filter(x => seen(x) && klasa(x) === l.kl); z = p[Math.min(Math.max(l.i, 0), p.length - 1)]; } if (!z && g) { g.tabIndex = -1; z = g; } if (z) z.focus({ preventScroll: z !== g });
+};
+/* „Przejdź do treści” jako pierwszy przystanek klawisza Tab */
+const skok = document.createElement('a'); skok.className = 'a11y-skok'; skok.href = '#'; document.body.prepend(skok); skok.addEventListener('click', e => { e.preventDefault(); const m = $$('main, [role=main]').find(x => x.getClientRects().length); if (m) { m.tabIndex = -1; m.focus(); } });
+const napis = () => { const t = document.documentElement.lang === 'en' ? 'Skip to content' : 'Przejdź do treści'; if (skok.textContent !== t) skok.textContent = t; const m = $$('main, [role=main]').find(x => x.getClientRects().length); if (m) { if (!m.id) m.id = 'tresc'; const c = '#' + m.id; if (skok.getAttribute('href') !== c) skok.setAttribute('href', c); } };
+/* Tytuł karty zaczyna się od nazwy ekranu */
+const APKA = (document.title.match(/Cappy\w+/) || [''])[0], tytul = () => { const n = document.querySelector('nav [aria-current=page]'), g = naglowek(), t = n ? n.textContent.trim() : g ? g.textContent.trim() : ''; const chce = t && t !== APKA ? t + ' – ' + APKA : ''; if (chce && document.title !== chce) document.title = chce; };
+let cz = 0; new MutationObserver(() => { wroc(); if (!cz) cz = setTimeout(() => { cz = 0; tytul(); napis(); }, 200); }).observe(document.body, { childList: true, subtree: true }); tytul(); napis();
 })();
 
 </script>
