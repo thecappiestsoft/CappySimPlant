@@ -18,6 +18,7 @@ Błędy WCAG w axe przed i po poprawkach: 64 → 0. Liczone łącznie na wszystk
 - [x] Rośliny mają opis objawów, a wynik doświadczenia jest ogłaszany (1.1.1, 4.1.3)
 - [x] Doniczki A i B różnią się literą i rodzajem linii, nie tylko kolorem (1.4.1)
 - [x] Animację zatrzymuje „Pauza”, a ustawienie systemu „ogranicz ruch” uspokaja obraz (2.2.2)
+- [x] Każdy wykres można czytać punkt po punkcie strzałkami (2.1.1)
 
 ## Do zrobienia
 
@@ -26,7 +27,6 @@ Błędy WCAG w axe przed i po poprawkach: 64 → 0. Liczone łącznie na wszystk
 ## Znane ograniczenia
 
 - Zbliżenia (szparki, chloroplast i inne) są rysunkiem, a ich stan jest opisany w podpisie.
-- Wykres można czytać punkt po punkcie tylko wskaźnikiem. Te same liczby są w pobieranym pliku CSV.
 
 ## Zgłaszanie problemów
 
