@@ -37,3 +37,9 @@ Nauczyciel zakłada pokój (panel „Nauczyciel” albo ekran diagnozy), klasa w
 - `node tools/bundle.js` – buduje `dist/CappySimPlant.html`
 
 To model uproszczony. Liczby i tempo zmian są umowne i nie zastępują prawdziwych pomiarów. Licencja MIT. © 2026 [CappySoft.pl](https://cappysoft.pl)
+
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/CappySimPlant/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
