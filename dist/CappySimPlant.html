@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CappySimPlant – roślina w doniczce jako układ reguł</title>
+<link rel="canonical" href="https://app.cappysoft.pl/CappySimPlant/">
+<style>.cs-o{display:inline-block;margin-left:.75em;padding:4px 0;color:inherit;text-decoration:underline}html[lang|=en] .cs-o>[lang=pl],html:not([lang|=en]) .cs-o>[lang=en]{display:none}</style>
 <meta name="cappy-a11y" content="v1">
   <meta name="description" content="CappySimPlant – symulator rośliny w przeglądarce: dwie doniczki, 23 doświadczenia, zadania, hormony roślinne i szukanie zepsutej reguły. Za darmo, bez konta. © 2026 CappySoft.pl">
   <meta name="theme-color" content="#16351f">
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNjM1MWYiLz48cGF0aCBkPSJNMzIgNDJDMzIgMzAgMzQgMjIgNDAgMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1ZDE4NiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzYgMjZDMzggMTQgNTAgMTIgNTYgMTQgNTQgMjQgNDYgMzAgMzYgMjZaTTMyIDM0QzI4IDIyIDE2IDIwIDkgMjMgMTIgMzMgMjIgMzkgMzIgMzRaIiBmaWxsPSIjN2NjMzVhIi8+PHBhdGggZD0iTTE4IDQwSDQ2TDQzIDU2SDIxWiIgZmlsbD0iI2ZmY2YzMyIvPjxwYXRoIGQ9Ik0xNiAzN0g0OFY0M0gxNloiIGZpbGw9IiNmZmUyN2EiLz48L3N2Zz4NCg==" type="image/svg+xml">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNjM1MWYiLz48cGF0aCBkPSJNMzIgNDJDMzIgMzAgMzQgMjIgNDAgMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1ZDE4NiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzYgMjZDMzggMTQgNTAgMTIgNTYgMTQgNTQgMjQgNDYgMzAgMzYgMjZaTTMyIDM0QzI4IDIyIDE2IDIwIDkgMjMgMTIgMzMgMjIgMzkgMzIgMzRaIiBmaWxsPSIjN2NjMzVhIi8+PHBhdGggZD0iTTE4IDQwSDQ2TDQzIDU2SDIxWiIgZmlsbD0iI2ZmY2YzMyIvPjxwYXRoIGQ9Ik0xNiAzN0g0OFY0M0gxNloiIGZpbGw9IiNmZmUyN2EiLz48L3N2Zz4K" type="image/svg+xml">
   <style>
 /* CappySimPlant – parapet i etykiety na torebkach z nasionami. © 2026 CappySoft.pl, licencja MIT */
 :root{--ink:#16351f;--dim:#4c6353;--line:#c3d3b8;--bg:#e8f1df;--card:#fff;--sun:#ffcf33;--berry:#b01d55;--a:#c2410c;--b:#1d4ed8;--band:#dcefc9;--font:"Trebuchet MS","Segoe UI",system-ui,sans-serif;--slab:Rockwell,"Roboto Slab","Rockwell Nova","Bookman Old Style",Georgia,serif}
@@ -54,7 +56,7 @@ main:focus, [role=main]:focus { outline: none; }
   <header class="top"><h1>Cappy<b>SimPlant</b></h1><nav id="nav" aria-label="Menu"></nav><div id="tools"></div></header>
   <main id="lab" class="lab" hidden></main>
   <main id="page" class="page" hidden></main>
-  <footer><span id="note"></span><span>© 2026 <a href="https://cappysoft.pl" target="_blank" rel="noopener">CappySoft.pl</a></span></footer>
+  <footer><span id="note"></span><span>© 2026 <a href="https://cappysoft.pl" target="_blank" rel="noopener">CappySoft.pl</a> <a class="cs-o" href="https://cappysoft.pl/2026/12/25/cappysimplant/" target="_blank" rel="noopener"><span lang="pl">O aplikacji na CappySoft.pl</span><span lang="en">About this app on CappySoft.pl</span></a></span></footer>
   <button type="button" id="fab" class="go" hidden></button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
